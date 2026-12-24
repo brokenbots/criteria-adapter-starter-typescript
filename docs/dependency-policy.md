@@ -31,8 +31,9 @@ supply-chain wait.
 ## How freshness & vulnerabilities are tracked — no update bot
 
 This repo deliberately runs **no automated dependency-update bot** (no Dependabot
-/ Renovate). The dependency surface is small (the SDK is a local `file:` sibling;
-the only external runtime dep is the model SDK), so freshness is managed by
+/ Renovate). The dependency surface is small (the adapter SDK is installed from
+its GitHub repo at a pinned commit, and all other deps come from npm), so
+freshness is managed by
 review against the tooling below rather than a stream of bot PRs:
 
 | Command | Tool | Answers |
@@ -63,6 +64,7 @@ and a review date; pin the constraint in `package.json`.
 
 | Dependency | Held at | Reason (advisory / bug) | Review by |
 | --- | --- | --- | --- |
-| _none_ | | | |
+| `@criteria/adapter-sdk` (GitHub dep) | `8064f30` | SDK head (`0d20c0c`) is broken for git-installed consumers: `dist/plugin/server-v2.js` requires the generated `proto/criteria/v2/adapter.json`, which is absent from the SDK git tree (only the npm release pipeline places it), so `bun install` of the git dep fails at runtime with `Cannot find module '../proto/criteria/v2/adapter.json'`. Re-pin to an SDK commit after the packaging bug is fixed. | 2027-06-30 |
+| `@types/bun` (`bun-types`) | `1.4.5` | `1.5.0` was released 2026-12-19, inside the 7-day cooldown at the 2026-12-24 maintenance pass; no security component (types only). Pin is `~1.4.5` in `package.json`. | 2027-01-02 |
 
 On the review date the exception must be cleared or re-justified.

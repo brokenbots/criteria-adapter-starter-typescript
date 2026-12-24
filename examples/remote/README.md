@@ -3,8 +3,10 @@
 These are copy-pasteable starting points for running a TypeScript adapter in
 *remote* (phone-home) mode, where the adapter dials out to a Criteria host's
 `remote` environment shim instead of being launched locally. See the
-["Running as a remote adapter"](../../README.md#running-as-a-remote-adapter)
-section of the SDK README for the `serveRemote()` API.
+["Running remotely"](../../README.md#running-remotely)
+section of the parent README, and the
+[SDK README's "Running as a remote adapter"](https://github.com/brokenbots/criteria-typescript-adapter-sdk#running-as-a-remote-adapter)
+for the `serveRemote()` API.
 
 | File | Use |
 |------|-----|
